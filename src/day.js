@@ -20,6 +20,15 @@ const incidents=[
  ['A sponsor drops by','Give a short booth demo','Borrow their dev kit to prototype']
 ]
 const crowd=['Byte Club','Caffeine','Null Pals','Stack Cats','Mint Chip','Soft Serve']
+const favors=[
+ ['Our tutorial is ten slides long. What would you cut?','Teach one move by playing','Keep the walkthrough optional','That first move got a laugh. We’re in!','The judges went straight to the demo. Nice call.'],
+ ['Our demo freezes when the network drops.','Cache a sample level','Show a reconnect button','The offline level saved our presentation.','People finally know how to get back in.'],
+ ['We have room for just one more test.','Try two players at once','Try the oldest phone','You found a duplicate award. Fixed!','We trimmed the textures. It runs again!'],
+ ['Our pitch runs a minute over.','Open with a live demo','Cut our origin story','They started asking questions right away.','Now we have time to explain the ending.'],
+ ['Our sound puzzle is impossible on mute.','Flash the rhythm','Add a practice mode','The visual beat works even in this noisy hall.','Practice helps. We still need a visual cue.'],
+ ['Our two laptops are nearly flat.','Share a charger','Move to the power strip','That bought us ten minutes.','We found a spare outlet for both teams.']
+]
+let favorTeam=-1,favorReply='',talking=false
 const chatter=['Start deployment before recording. The transfer keeps running while you talk.','Writing your submission takes ten minutes. Save that for when Wi-Fi is busy.','We’re keeping four minutes free for Submit. The form has a deadline too.','A prototype cuts your chance of getting caught if you bluff about that feature.','Captions have to be ready before you start uploading.','Once deployment starts you can’t add sound or a replay. Pick early!']
 const cast=['Pip','Cleo','Jay','Sol']
 const guides=[
@@ -132,8 +141,11 @@ function panel(){
  }
  if(mode==='team'){
    hero(crowd[team],'TEAM '+(team+1),{skin:(team*2+1)%4,hair:(team+1)%5,shirt:(team*5+4)%6,gear:(team*3+2)%4})
+   const dialog=favors[team]
+   if(talking)return talk('Can we ask you something?',dialog[0],btn('favor0',dialog[1])+btn('favor1',dialog[2])+btn('cancelTalk','Maybe later'))
    const tips=['Want us to check the tricky cases?','We can time a test run for you.','We can check what happens offline.','Can we try your prototype?','We test with sound off.','We’ll try to break your demo.']
-   return talk('Hey, '+cast[avatar.skin]+'!',reply||tips[team],btn('advice','Any tips for shipping?')+
+   return talk('Hey, '+cast[avatar.skin]+'!',reply||(favorTeam===team?favorReply:tips[team]),btn('advice','Any tips for shipping?')+
+     (favorTeam<0&&phase<7?btn('favor','What are you working on?'):'')+
      (ally<0&&scout<0&&phase<7?row('recruit','Recruit testers','+2 per future correct answer')+row('scout','Rehearse the pitch','Cut inspection risk by 5 percentage points instead'):btn('chat','Discuss '+title))+
      btn('cycle','Next team →')+btn('back','Back to laptop','go'))
  }
@@ -161,7 +173,7 @@ function panel(){
    const aid=assist(round)
    const skip=aid==='food'?q.answers.indexOf(current.cases[built.at(-1)][6]):-1
    const protection=aid==='drink'?' · '+Math.ceil(q.points/2)+' pts protected':aid==='food'?' · Snack clue active':''
-   const prompt=(round?'Last test before the pitch. ':'I’m trying your demo. ')+'Can you <b>'+q.objective+'</b>? Pick one change.'
+   const prompt=(favorTeam>=0?crowd[favorTeam]+' told me you helped them. ':round?'Last test before the pitch. ':'I’m trying your demo. ')+'Can you <b>'+q.objective+'</b>? Pick one change.'
    const details=q.notes.length?'<details><summary>Review bonus · '+q.points+' pts'+protection+'</summary>'+q.notes.join(' ')+'</details>':'<br><b>+'+q.points+' pts'+protection+'</b>'
    talk(q.feature+' · '+q.incident,prompt,q.answers.map((answer,i)=>
      '<button data-do="answer'+i+'" '+(i===skip?'disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+answer+'</span></button>').join(''))
@@ -183,6 +195,7 @@ function odds(i){return [20,30,40,50][i]/(prototype===i?2:1)-(scout>=0?5:0)}
 function reward(i){return [13,18,24,32][i]}
 
 function visit(i){
+ talking=false
  mode=i?'team':'day'
  if(i)team=i-1
  reply=''
@@ -206,6 +219,13 @@ function action(id){
    mode='day'
  }
  else if(id==='cycle')return visit((team+1)%6+1)
+ else if(id==='favor')talking=true
+ else if(id==='cancelTalk')talking=false
+ else if(id.startsWith('favor')){
+   talking=false
+   favorTeam=team
+   reply=favorReply=favors[team][3+i]
+ }
  else if(id==='advice')reply=chatter[team]
  else if(id==='recruit'){ally=team;reply=crowd[team]+' joined as testers. Each correct review from now on gets +2 points.'}
  else if(id==='scout'){scout=team;reply=crowd[team]+' will rehearse your pitch. Inspection risk drops by five percentage points. You picked rehearsal instead of testers.'}
