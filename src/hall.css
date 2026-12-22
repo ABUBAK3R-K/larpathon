@@ -1,0 +1,191 @@
+#library{max-width:100%;min-height:44px}
+#room{cursor:crosshair}
+#deskView,#keys{display:none}
+.atDesk #deskView{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#deskView canvas{width:100%;height:100%;object-fit:cover;object-position:center 32%;image-rendering:pixelated;filter:brightness(.68) blur(1.4px);transform:scale(1.06)}
+.wood{position:absolute;inset:70% 0 0;background:#dc8e6c;border-top:6px solid #492843;box-shadow:inset 0 7px #ffcb87}
+.wood:after{content:"";position:absolute;inset:22% 0 auto;height:3px;background:#ac605c;box-shadow:0 4px #f2ab75,0 70px #ac605c,0 74px #f2ab75,0 140px #ac605c,0 144px #f2ab75}
+.atDesk .world,.atDesk #dock,.building .mast{display:none}
+.building .arena{display:block}
+.building #camp{padding-top:clamp(20px,10vh,126px);max-width:800px}
+.building #panel,.shipping main{border:12px solid #201c36;border-top-width:18px;border-bottom-width:18px;border-radius:20px;box-shadow:0 -4px #7b7497,0 0 0 4px #494460,0 7px 0 3px #111022;animation:openDesk .38s ease-out;position:relative}
+.building #panel{overflow:visible}
+.building .speaker{padding:8px 22px;border-radius:6px 6px 0 0;background:#d6c8fc}
+.building .speaker:after{content:"";flex:1}
+.building .speaker canvas{width:46px}
+.building #talk{padding:16px 28px}
+.building .choices{grid-template-columns:1fr 1fr;gap:14px}
+.building .choices button:last-child{grid-column:1/-1}
+#camp.building .pick,.building #panel .pick{padding:18px 12px}
+.building #talk p{font-size:16px}
+.atDesk .mast{margin:0!important;justify-content:space-between;gap:6px}
+.atDesk .mast>a{font-size:26px!important;text-shadow:2px 3px #221f39}
+.shipping main{padding:8px 20px 0;max-width:990px;margin:0 auto;background:#fff5da;--paper:#fff5da;--ink:#211f38;--blue:#5643c9;--rule:#c8baa5;font-family:var(--mono);color:var(--ink)}
+.shipping main header{padding-bottom:5px;justify-content:space-between}
+.shipping main header:before{content:'BITCAMP  /  SUBMISSION';font:bold 15px var(--mono);letter-spacing:1px}
+.shipping main button,.shipping main nav a{font-family:var(--mono)}
+.shipping main button{border-radius:5px}
+.shipping main #board button{box-shadow:0 2px #211f38}
+.shipping main #board [aria-disabled=true]{box-shadow:none}
+.shipping main #clock{font-size:42px}
+.shipping main footer{padding:7px 0}
+.shipping main #console{padding-top:5px}
+.shipping main #timeline{margin-top:35px}
+.shipping main #board{padding:9px 0;gap:18px}
+.shipping main #status{min-height:35px}
+.shipping main #result{padding:12px 0}
+.shipping main .primary:not([aria-disabled=true]){background:#6043be;color:white}
+.atDesk #keys{display:block;width:min(1060px,98%);height:126px;margin:6px auto 0;perspective:420px;pointer-events:none}
+.building #keys{max-width:860px}
+#keys div{background:#726986;transform:rotateX(38deg);transform-origin:top;display:grid;grid-template-columns:repeat(11,1fr);gap:5px;border:4px solid #241c38;padding:10px 8% 18px;border-radius:6px 6px 18px 18px;box-shadow:0 7px #352745}
+#keys i{font:700 13px var(--mono);background:#332e4c;text-align:center;padding:4px 0;border-radius:4px;color:#e7d6e7;box-shadow:0 3px #171128}
+#keys b{position:absolute;top:44px;left:19%;width:14%;height:70px;background:var(--skin);border:4px solid #2a1c37;transform:rotate(12deg);border-radius:24px 22px 0 0;box-shadow:inset 0 -16px var(--sleeve,#7859d1),0 6px #241d40}
+#keys b:last-child{left:auto;right:19%;transform:scaleX(-1) rotate(12deg)}
+#keys b:before{content:"";position:absolute;inset:-18px 12% auto;height:33px;background:var(--skin);border:4px solid #2a1c37;border-bottom:0;border-radius:9px 9px 0 0}
+#keys b:after{content:"";position:absolute;inset:-9px 34% auto;height:15px;border-inline:3px solid #54304480}
+.atDesk:has(button:active) #keys b{top:40px}
+#awards .prize{display:flex;align-items:center;gap:12px;background:#ffda71;border:2px solid #241d40;border-radius:8px;padding:8px 16px}
+.prize canvas{image-rendering:pixelated;width:54px;animation:bounce .5s 4 alternate ease-out}
+.prize strong{font:bold 23px var(--mono)}
+#awards summary{padding:14px 0;font-weight:bold;cursor:pointer}
+#awards ol,#talk ol{padding-left:24px;line-height:1.9;font:14px/1.9 var(--mono)}
+#awards li b,#talk li b{float:right}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+#confetti i{position:absolute;top:-14px;width:9px;height:13px;animation:fall 2.4s linear}
+@keyframes fall{to{transform:translate(10px,110vh) rotate(760deg)}}
+@keyframes bounce{to{transform:translateY(-7px)}}
+@keyframes openDesk{from{transform:perspective(800px) rotateX(-6deg) scale(.84);opacity:.5}to{transform:none;opacity:1}}
+@media(max-width:800px){
+ #dock #scores{grid-column:1/3}
+ #dock #bank{grid-column:3/-1}
+ .atDesk #keys{width:86%;height:128px}
+ .atDesk #keys div{padding-inline:3%;gap:3px}
+ .building #camp{padding-top:6vh}
+ .building #talk{padding:12px}
+ .building .choices{grid-template-columns:1fr;gap:8px}
+ .building #panel .pick{padding:8px 12px}
+ .building #panel,.shipping main{border-width:9px 5px;border-radius:12px}
+ .shipping main{padding:7px}
+ .shipping main header:before{display:none}
+ .shipping main nav{margin:0}
+ .shipping main #clock{font-size:35px}
+ .atDesk .mast{flex-wrap:nowrap}
+ .shipping main #board button{font-size:13px}
+ .shipping main #console{z-index:4}
+ #keys b{width:22%;left:10%}
+ #keys b:last-child{right:10%}
+ .shipping main footer button{font-size:12px}
+}
+.building #camp .mast{display:none}
+.atDesk #keys{width:min(76%,910px)}
+.atDesk #keys div{grid-template-columns:repeat(11,minmax(0,1fr))}
+.shipping main footer{position:sticky;bottom:0;z-index:5}
+@media(min-width:941px) and (max-height:850px){
+ .shipping main header{justify-content:start}
+ .shipping main{border-block-width:10px}
+ .shipping main #board{padding:6px 0}
+ .shipping main #must,.shipping main #extras{gap:4px;margin-top:5px}
+}
+.bitcamp:not(.atDesk) .world{animation:roomReturn .28s ease-out}
+@keyframes roomReturn{from{opacity:.6;transform:scale(1.025)}to{opacity:1;transform:none}}
+.prize.winner:after{content:"";width:44px;height:44px;flex:none;margin-left:auto;background:#804318;clip-path:polygon(20% 5%,80% 5%,80% 15%,98% 15%,94% 40%,70% 59%,56% 67%,56% 82%,76% 82%,76% 96%,24% 96%,24% 82%,44% 82%,44% 67%,30% 59%,6% 40%,2% 15%,20% 15%)}
+@media(prefers-reduced-motion:reduce){.bitcamp *{animation:none!important}}
+body.atDesk{--deskW:min(78vw,1120px);--deskH:min(76dvh,820px);--lip:clamp(7px,1.1vw,16px);display:block;position:fixed;inset:0;max-width:none;margin:0;overflow:hidden;background:#211b36}
+#deskView canvas{filter:none;transform:none;opacity:.74;object-position:center 45%}
+.wood{inset:65% 0 0}
+.shipping #camp{display:none}
+.atDesk.building #camp,.atDesk.shipping main{
+ position:fixed;top:calc((100dvh - var(--deskH)) * .25);left:calc((100vw - var(--deskW))/2);
+ width:var(--deskW);height:var(--deskH);max-width:none;margin:0;padding:0;
+ border:var(--lip) solid #241f3b;border-block-width:calc(var(--lip) + 4px);border-radius:18px;
+ background:var(--paper,#fff5da);box-shadow:0 -3px 0 #9991ae,0 0 0 5px #4f4966,0 9px 0 3px #17142a;
+ z-index:2;animation:none;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9988ad #efe4cb;
+}
+.atDesk.shipping main{overflow:auto;scroll-padding-block:74px 90px;padding-inline:18px}
+.atDesk.shipping main header{position:sticky;top:0;background:#e8def9;z-index:8;margin:0 -18px 8px;padding:6px 14px;gap:12px;border-bottom:2px solid}
+.shipping main header:before{display:none}
+.shipping main nav{margin:0;gap:6px;flex-wrap:nowrap}
+.shipping main header button{padding:0 10px}
+.shipping main #tour{color:#fff6db;background:#342d50}
+.shipping #projectSummary{text-align:center;font:bold 14px var(--mono);margin:auto;padding:0}
+.shipping #projectSummary b{font-size:inherit;color:#342d50}
+.shipping #projectSummary p{display:none}
+.shipping main #console{position:static}
+.shipping main footer{margin:0 -18px;padding:8px 18px;border-top:2px solid}
+.shipping main #board{padding-bottom:14px}
+.shipping main #result{padding-bottom:35px}
+.building #camp .arena{height:100%}
+.building #panel{border:none;height:100%;overflow-y:auto;box-shadow:none;animation:none;border-radius:4px;scrollbar-width:thin}
+.building .speaker{position:sticky;top:0;z-index:2}
+.building #talk{justify-content:center}
+.building .choices{margin-top:8px}
+.atDesk #keys{
+ position:fixed;left:calc(50% - var(--deskW)*.5);top:calc(25dvh + var(--deskH)*.75 + 7px);
+ width:var(--deskW);max-width:none;height:16dvh;perspective:65vw;margin:0;z-index:1
+}
+.atDesk #keys div{height:100%;transform:rotateX(34deg);padding:1vh 8%;gap:.55vh}
+.atDesk #keys i{padding:0;display:grid;place-items:center;font-size:clamp(9px,1.5vh,15px)}
+.atDesk #keys b{height:10vh;top:6vh;transition:transform .1s}
+.atDesk #keys b:before{top:-2vh;height:4vh}
+.atDesk:has(button:active) #keys b{top:5.4vh}
+.treat,#breakNote{display:none}
+.atDesk .treat{position:fixed;display:flex;flex-direction:column;gap:0;bottom:9vh;z-index:4;padding:0;width:clamp(64px,9vw,135px);background:none;border:none;color:#fff5d8;font:bold 13px var(--mono)}
+.atDesk .treat svg,#breakMenu svg{width:100%;height:auto;stroke:none;fill:none;stroke-width:0;overflow:visible;filter:drop-shadow(0 5px #4f2c4966)}
+.treat span{background:#292440;border-radius:5px;padding:5px 7px;margin-top:6px;white-space:nowrap}
+#food{right:calc(50% + var(--deskW)*.5 + .8vw)}
+#drink{left:calc(50% + var(--deskW)*.5 + .8vw)}
+.atDesk .treat:hover span{color:#ffce59}
+#breakMenu{background:#fff5da;color:#211f38;max-width:min(440px,95vw);border:4px solid #2b2545;border-radius:12px;font:16px/1.4 Arial;padding:18px}
+#breakMenu::backdrop{background:#14102795}
+#breakMenu div{display:flex;gap:8px}
+#breakMenu div button{flex:1;min-width:0;flex-direction:column;padding:4px;font:700 13px var(--mono)}
+#breakMenu button:disabled{opacity:.6;cursor:default}
+#breakMenu svg{max-width:70px}
+#breakMenu p{margin:12px auto}
+#closeMenu{width:100%;background:#ffce59}
+.atDesk #breakNote:not(:empty){display:block;position:fixed;z-index:6;bottom:2vh;background:#241f3b;color:#fff5db;font:700 14px/1.4 var(--mono);border-radius:6px;padding:7px 12px;text-align:center;left:50%;transform:translateX(-50%);width:max-content;max-width:80%}
+#panel.review .speaker{padding:9px 14px}
+#panel.review .speaker canvas{width:48px}
+#panel.review #talk{padding:14px}
+.review #talk h2{font-size:20px}
+.review #talk p{font-size:15px;line-height:1.35;margin:10px 0}
+#panel.review .choices button{font:600 15px/1.3 Arial;text-align:left;justify-content:start;padding:8px}
+.review .choices b{font:700 15px var(--mono);color:#6742a3}
+.review details{font-size:13px;margin-top:6px}
+.review summary{cursor:pointer;font-weight:bold;color:#634998}
+.review details{margin:0 0 12px}
+#panel.review button:disabled{background:#ded7c9;box-shadow:none;cursor:default;color:#635973;text-decoration:line-through}
+@media(max-width:900px){
+ body.atDesk{--deskW:calc(100vw - 24px);--deskH:75dvh}
+ .atDesk #keys{width:60vw;left:20vw}
+ .atDesk #keys div{padding:1vh 2%;gap:3px}
+ .atDesk .treat{width:16vw;bottom:4vh;font-size:11px}
+ .atDesk .treat svg{max-width:72px}
+ .treat span{padding:4px}
+ #food{right:auto;left:1vw}
+ #drink{left:auto;right:1vw}
+ .atDesk #breakNote:not(:empty){bottom:0;max-width:100%;font-size:12px;padding:4px 6px}
+ .atDesk.shipping main{padding-inline:8px;scroll-padding-block:105px}
+ .atDesk.shipping main header{display:grid;grid-template-columns:1fr auto;margin:0 -8px 6px;padding:5px;gap:4px}
+ .shipping main #tour{grid-area:1/2}
+ .shipping main header button{font-size:12px;padding:0 6px;gap:4px}
+ .shipping #projectSummary{grid-area:2/1/3/-1;width:100%;font-size:12px}
+ .shipping main nav a{font-size:12px}
+ .atDesk.shipping main footer{margin:0 -8px;padding:6px}
+ .atDesk.shipping #board button{scroll-margin-block:0}
+ .atDesk.shipping main #board{grid-template-columns:1fr}
+}
+@media(min-width:901px) and (max-width:1180px){
+ .atDesk.shipping #board button{grid-template-columns:18px 1fr auto auto;gap:4px 6px;padding:6px}
+ .atDesk.shipping #board button>small{grid-column:2/-1;text-align:left}
+ .atDesk.shipping #board svg{grid-row:1/3}
+}
+.atDesk.shipping #remaining button{color:#4b329b;background:none;border:none;font-size:13px;text-decoration:underline;min-height:0;padding:0;display:inline}
+@media(max-height:500px){
+ body.atDesk{--deskH:82dvh;--lip:5px}
+ .atDesk .treat svg{max-height:15vh}
+ .atDesk #keys{top:87vh}
+ .atDesk #keys i{font-size:7px}
+ .atDesk.shipping main header,.building .speaker{position:static}
+ .atDesk .treat{bottom:1vh}
+}

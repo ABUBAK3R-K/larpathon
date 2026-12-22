@@ -1,0 +1,137 @@
+body.bitcamp{background:#19182b;color:#fff6db;--light:#fff5d9;--lime:#83efbf;--violet:#3c355b;--yellow:#ffce59;--deep:#221f39;--line:#100f20}
+.bitcamp:not(.shipping){background-image:radial-gradient(#302b49 1px,transparent 1px);background-size:16px 16px}
+#camp{max-width:1176px;margin:auto;padding:clamp(14px,5vh,64px) 24px 16px}
+#camp canvas{image-rendering:pixelated}
+#camp button,#camp a,#lesson button{font:bold 15px var(--mono);text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:7px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 13px}
+#camp :focus-visible{outline:3px solid #49a5ff}
+#camp .mast,#camp .tools,.location,#stages,#dock,.speaker,.trait,.swatch,.cast,.between,.dots,#lesson{display:flex;align-items:center}
+#camp .mast{justify-content:space-between;margin-bottom:22px}
+#camp .mast>a{font:1000 37px/.95 Arial;letter-spacing:-2.4px;-webkit-text-stroke:1px;padding:0;border:0;color:var(--light)}
+.mast i{width:9px;height:9px;background:var(--yellow);align-self:flex-end;margin:0 0 6px 5px}
+#camp .tools{gap:10px}
+#camp .tools>*,#camp #dock button{background:#312e4c;border-color:#534e70;box-shadow:0 3px 0 var(--line)}
+#camp .tools>*:hover,#camp #dock button:hover{background:#474267}
+.arena{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(338px,1fr);gap:18px}
+.world,#panel{border:4px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
+.world{background:#373251;align-self:start;box-shadow:inset 0 3px 0 #595174,0 6px 0 var(--line)}
+.location{padding:0 18px;height:49px;gap:14px;font:700 15px var(--mono);border-bottom:3px solid var(--line)}
+.location b{color:var(--yellow);letter-spacing:2px}
+.location span{color:#e1dced;font-weight:400}
+.location strong{margin-left:auto;color:var(--lime)}
+#map{position:relative}
+#room{display:block;width:100%;aspect-ratio:400/255}
+#camp #map button{position:absolute;transform:translate(-50%,-45%);width:22%;height:22%;min-height:0;border:0;background:transparent;padding:0}
+#camp #map button:hover{outline:2px dashed var(--light);outline-offset:1px}
+#stages{height:58px;border-top:3px solid var(--line);padding:0 10px;gap:5px}
+#stages span{flex:1;text-align:center;font:700 14px var(--mono);color:#c0bad7}
+#stages span:before{content:"";display:block;height:5px;border-radius:2px;background:#211e37;margin-bottom:7px}
+#stages .now{color:var(--yellow)}
+#stages .past{color:var(--lime)}
+#stages .now:before,#stages .past:before{background:currentColor}
+#panel{color:var(--deep);background:var(--light);display:flex;flex-direction:column}
+.speaker{background:#e7ddff;padding:16px 21px;gap:15px;border-bottom:3px solid var(--deep)}
+.speaker canvas{width:66px;background:#b39ae7;border-radius:8px;border:2px solid var(--deep)}
+.speaker b{display:block;font:bold 22px var(--mono)}
+#camp small{font:700 13px/1.4 var(--mono);display:block;color:#564976;margin-top:3px}
+#talk{display:flex;flex-direction:column;flex:1;padding:24px 21px}
+#talk h2{font:bold 26px/1.13 var(--mono);letter-spacing:-1.2px}
+#talk p{margin:14px 0;font:17px/1.52 Arial}
+#talk p:empty{margin:6px 0}
+.choices{display:grid;gap:10px;margin-top:auto}
+#panel button,#lesson button{box-shadow:0 3px 0 var(--deep);background:#fffdf0;line-height:1.25}
+#panel button:hover{background:#ffe59c}
+#panel button:active{box-shadow:none;transform:translateY(2px)}
+#panel .go,#lesson button:last-child{background:var(--yellow);min-height:50px;font-size:17px}
+#panel .go:hover{background:#ffbb42}
+#panel .pick{display:block;text-align:left}
+#panel .pick small{font:14px Arial;text-align:left}
+#panel .feature,.between,.trait{justify-content:space-between}
+#panel .feature b{color:#156454;white-space:nowrap}
+#panel .between button{background:transparent;border:none;box-shadow:none;font-size:14px;text-decoration:underline}
+.between button:last-child{margin-left:auto}
+.dots{gap:6px;color:#655c78;font:bold 13px var(--mono);margin-bottom:6px}
+.dots i{width:9px;height:9px;background:#d3c5b2;border-radius:2px}
+.dots i.lit{background:#6142ab;width:20px}
+.dots i:last-child{margin-right:auto}
+.cast{gap:5px}
+#camp .cast button{flex:1;display:block;padding:4px 1px;font-size:13px}
+.cast canvas{display:block;width:48px;margin:auto}
+#panel button.chosen{background:var(--lime);outline:2px solid var(--deep)}
+.trait{font:bold 15px var(--mono);text-transform:capitalize}
+#panel .trait>button{width:58%}
+.swatch{gap:6px}
+#camp .swatch button{width:26px;min-height:30px;padding:0;background:var(--sw)}
+#dock{margin-top:23px;gap:10px}
+#bank{margin-left:auto;font:bold 20px var(--mono);color:var(--yellow)}
+main nav a{font:bold 14px Arial;color:var(--ink)}
+.shipping main{background:var(--paper);color:var(--ink);border-radius:12px;margin:0 auto 30px}
+.shipping main header>div,.shipping main select,.shipping main label,.shipping #panel,.shipping #dock,.shipping #stages{display:none}
+.shipping main header{justify-content:end}
+.shipping #camp{padding:10px 16px;max-width:1028px}
+.shipping .mast{margin:0!important}
+.shipping .arena{display:block}
+.shipping .world{display:flex;border-width:2px;align-items:center;justify-content:space-between;margin-top:10px;box-shadow:none}
+.shipping .location{flex:1;border:0}
+#projectSummary{font:14px/1.55 var(--mono);padding:10px 0 0}
+#projectSummary b{color:var(--yellow);font-size:16px}
+#projectSummary p{color:#d5d2e6}
+@media(max-width:1349px){#projectSummary p{display:none}}
+.shipping #map{width:142px}
+#dayScore{border-bottom:1px solid;padding-bottom:14px;margin-bottom:14px;line-height:1.55}
+#dayScore b{font:bold 20px var(--mono)}
+#lesson{position:fixed;z-index:20;top:8px;left:50%;transform:translateX(-50%);max-width:700px;width:96%;padding:14px;background:#fff5d9;color:#19182b;border:3px solid;border-radius:9px;gap:10px;line-height:1.35;box-shadow:0 4px #19182b}
+#lesson.bottom{top:auto;bottom:8px}
+.spotlight{outline:4px solid #8457ea;outline-offset:3px}
+@media(min-width:1350px){
+ .shipping{display:grid;grid-template-columns:330px 1fr;max-width:1470px;margin:20px auto}
+ .shipping #camp{width:100%;padding-top:0;align-self:start;position:sticky;top:18px}
+ .shipping main{padding-top:12px}
+ .shipping .world{display:block}
+ .shipping #map{width:100%}
+ .shipping .mast{flex-wrap:wrap;gap:12px}
+ .shipping main{width:100%}
+}
+@media(max-width:1000px){
+ #camp{padding:14px}
+ .arena{gap:10px}
+ #talk{padding:15px}
+ #talk p{font-size:16px}
+ .speaker{padding:10px 14px}
+ #stages span{font-size:12px}
+}
+@media(max-width:800px){
+ #camp{max-width:590px;padding:10px}
+ #camp .mast{margin-bottom:10px}
+ #camp .mast>a{font-size:26px;letter-spacing:-1.6px}
+ .mast i{width:6px;height:6px;margin:0 0 11px 3px}
+ #camp .tools{gap:5px}
+ #camp .tools>*,#camp #dock button{font-size:12px;padding:4px 6px}
+ .arena{grid-template-columns:100%;gap:12px}
+ .world,#panel{border-width:3px;border-radius:10px;box-shadow:0 3px var(--line)}
+ .location{height:32px;font-size:13px;padding:0 10px;gap:8px}
+ #stages{height:40px;padding:0 5px;gap:3px}
+ #stages span{font-size:11px}
+ #stages span:before{height:3px;margin-bottom:4px}
+ .speaker{padding:6px 12px;gap:9px;border-width:2px}
+ .speaker canvas{width:40px}
+ .speaker b{font-size:17px}
+ #camp small{font-size:12px;margin-top:0}
+ #talk{padding:14px}
+ #talk h2{font-size:21px}
+ #talk p{margin:9px 0;line-height:1.4}
+ #panel .go{min-height:44px}
+ .choices{gap:8px}
+ #dock{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}
+ #bank{grid-column:1/-1;font-size:16px;margin:6px auto}
+ .shipping #camp{padding:8px}
+ .shipping #map{width:90px}
+ .shipping .location span{display:none}
+ #lesson{flex-wrap:wrap;padding:10px;font-size:14px}
+ #lesson button{min-height:44px!important}
+ main nav{flex-wrap:wrap}
+}
+@media(max-width:370px){
+ #camp .tools>*{font-size:11px}
+ #camp .mast>a{font-size:23px}
+ #camp .swatch button{width:23px}
+}
