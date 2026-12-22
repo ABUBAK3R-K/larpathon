@@ -45,3 +45,16 @@ export const preview=(s,c)=>available(s,c)?step(s,c).history.at(-1):null
 export const bonus=s=>s.history.reduce((sum,e)=>sum+(tasks[e.code][3]||0),0)
 export const score=s=>s.status==='won'?100+bonus(s)+deadline-s.elapsed:null
 export const daily=(now=Date.now())=>Math.floor((now+19800000)/86400000)%3
+
+// Only required work and waits can improve the earliest possible finish.
+export function earliest(s){
+  if(s.status==='won')return s.elapsed
+  if(s.status==='lost'||s.elapsed>deadline-4)return Infinity
+  if(available(s,'B'))return s.elapsed+4
+  let finish=Infinity
+  for(const action of [...missing(s),'Wait']){
+    const next=step(s,action)
+    if(next!==s)finish=Math.min(finish,earliest(next))
+  }
+  return finish
+}

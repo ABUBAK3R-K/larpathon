@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {earliest} from '../src/game.js'
 import assert from 'node:assert/strict'
 import {newGame,active,step,score,preview,tasks,daily} from '../src/game.js'
 const run=(route,id=0)=>[...route].reduce((s,k)=>{
@@ -35,6 +36,11 @@ test('locks, parallel progression, restart and deadline',()=>{
   assert.equal(missed.status,'lost')
   assert.deepEqual(newGame(missed.scenarioId).history,[])
   assert.equal(daily(66600000),1)
+})
+test('finish forecast includes submission and detects impossible schedules',()=>{
+  assert.equal(earliest(newGame()),68)
+  assert.equal(earliest(run('CFDRAUTWH')),78)
+  assert.equal(earliest(run('CRDW-UTH-')),Infinity)
 })
 test('maximum attainable scores',()=>{
   function best(s){

@@ -1,5 +1,6 @@
 import {scenarios,newGame,step,preview,score,bonus,active,cost,lock,event,missing,tasks,daily} from './game.js'
 import {personal,save,copy} from './storage.js'
+import {earliest} from './game.js'
 import {camp,begin,updateDay} from './day.js'
 
 const $=q=>document.querySelector(q)
@@ -182,6 +183,12 @@ function render(){
       !elapsed?'Finish the game and get both links online by 6 PM. Tap a task to spend time.':
       !n?'All systems ready. Submit now or squeeze in an extra.':'Wi-Fi free. '+(!event(state,'C')?'Finish the core to unlock deployment.':!event(state,'D')?'Deploy while you work on another task.':!event(state,'R')?'Record the demo to unlock upload.':!event(state,'U')?'Your demo is ready to upload.':'Both links are online.')
     if(left<=10)message=(left<4?'Too late to submit. ':'Save 4 min to submit. ')+(busy?message:'')
+    if(camp&&left>10){
+      const finish=earliest(state)
+      if(!Number.isFinite(finish)) message='No time left for all required tasks. Restart or finish this attempt.'
+      else if(!elapsed)message='Start with Finish core. Work during transfers. Save 4 min for Submit.'
+      else message+=' Earliest finish '+time(finish)+'.'
+    }
   }else message=outcome()
   $('#status').textContent=message
 }
