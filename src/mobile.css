@@ -1,4 +1,7 @@
 .dailyResult{padding:10px;background:#d4f7dd;border:2px solid var(--ink);margin-bottom:10px;font-weight:bold}
+#dayScore summary,#panel .league summary{cursor:pointer;padding:12px 0;font:bold 15px var(--mono)}
+#dayScore a{display:inline-block;padding:12px;color:#4c36ac;font-weight:bold}
+#dayScore button{margin:8px 0}
 #camp #expand{font-size:22px;width:44px;padding:0}
 #camp .tools a[href="?daily"]{background:var(--yellow);color:var(--deep);border-color:var(--line)}
 #camp #map button{min-height:44px;min-width:44px}

@@ -10,6 +10,7 @@ import './mobile.css'
 import {setUpSnacks,refreshSnacks,assist} from './snacks.js'
 import {dailySetup,grade,dailyRecord} from './daily.js'
 import {board} from './board.js'
+import {postcard,streak} from './postcard.js'
 const answers=[]
 let claim=-1
 const incidents=[
@@ -379,6 +380,7 @@ export function updateDay(state,points,share){
    summary.textContent=label+' · '+today.date+' · '+result+(record.practice?' · First result '+record.first:'')+
      (points?' · Sprint '+grade(points,state.scenarioId,0,0,0)+'/60 · Reviews '+reviews*10+'/20 · Build '+(buildPoints()>=22?10:0)+'/10 · Pitch '+(pitch>=6?10:0)+'/10':'')
    $('#dayScore').prepend(summary)
+   postcard($('#dayScore'),{date:today.date,label,result,reviews,days:streak(today.date,read),shipped:!!points})
    board($('#dayScore'),record.practice?null:{date:today.date,built,answers,choice:claim,prototype,partner:scout>=0?'pitch':ally>=0?'test':'none',moves:state.history.map(e=>e.code)})
    return ['SHIPPD',label,today.date,result,reviews+'/2 reviews',points?'Shipped':'Missed',location.origin+location.pathname+'?daily'].join(' · ')
  }
