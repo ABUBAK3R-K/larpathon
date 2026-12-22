@@ -9,6 +9,9 @@ import './hall.css'
 import './mobile.css'
 import {setUpSnacks,refreshSnacks,assist} from './snacks.js'
 import {dailySetup,grade,dailyRecord} from './daily.js'
+import {board} from './board.js'
+const answers=[]
+let claim=-1
 const incidents=[
  ['The projector is down','Help the AV crew fix it','Borrow a monitor to prototype'],
  ['Lunch arrives early','Run the pizza desk','Work through lunch to prototype'],
@@ -117,6 +120,7 @@ function panel(){
  if(!reduced)$('#panel').animate([{opacity:.6,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190})
  if(mode==='scores'){
    $('#panel').innerHTML='<div id="talk">'+leaderboard()+btn('back','Back to laptop','go')+'</div>'
+   board($('#talk'))
    return
  }
  hero('Mina','EVENT HOST')
@@ -229,6 +233,7 @@ function action(id){
    const round=phase===3?0:1
    const q=review()
    const correct=i===keys[round]
+   answers[round]=i
    if(!round)firstPassed=correct
    if(correct)reviews++
    const earned=correct?q.points:assist(round)==='drink'?Math.ceil(q.points/2):0
@@ -243,6 +248,7 @@ function action(id){
    pitch=6
    feedback='The judges liked your working demo. +6 points.'
  }else if(id.startsWith('risk')){
+   claim=i
    const caught=(today?.checks[i]??roll(100))<odds(i)
    pitch=caught?-18:reward(i)
    feedback=caught?'The judges asked for a live demo of “'+features[i]+'”. Your bluff cost 18 points.':'No live check on “'+features[i]+'”. The judges bought it! +'+pitch+' points.'
@@ -373,6 +379,7 @@ export function updateDay(state,points,share){
    summary.textContent=label+' · '+today.date+' · '+result+(record.practice?' · First result '+record.first:'')+
      (points?' · Sprint '+grade(points,state.scenarioId,0,0,0)+'/60 · Reviews '+reviews*10+'/20 · Build '+(buildPoints()>=22?10:0)+'/10 · Pitch '+(pitch>=6?10:0)+'/10':'')
    $('#dayScore').prepend(summary)
+   board($('#dayScore'),record.practice?null:{date:today.date,built,answers,choice:claim,prototype,partner:scout>=0?'pitch':ally>=0?'test':'none',moves:state.history.map(e=>e.code)})
    return ['SHIPPD',label,today.date,result,reviews+'/2 reviews',points?'Shipped':'Missed',location.origin+location.pathname+'?daily'].join(' · ')
  }
  return 'Bitcamp · '+title+' · '+final+' total pts · '+share
