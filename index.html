@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SHIPPD · Bitcamp</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff913d' d='M0 0h16v16H0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="camp" hidden>
+ <div class="mast"><a href="./" aria-label="SHIPPD home">SHIPPD<i></i></a><div class="tools"><button id="tour">How to play</button><a href="?quick">Quick sprint ↗</a></div></div>
+ <div class="arena">
+  <section class="world">
+   <div class="location"><b>BITCAMP</b><span>Main hall</span><strong id="watch"></strong></div>
+   <div id="map"><canvas id="room" width="400" height="255" aria-label="Pixel auditorium with six teams and your laptop in the middle"></canvas></div>
+   <div id="stages"></div>
+  </section>
+  <section id="panel" aria-live="polite"></section>
+ </div>
+ <div id="dock"><button id="laptop">My laptop</button><button id="brief">Project brief</button><button id="teams">Meet teams</button><button id="look">Outfit</button><button id="scores">Leaderboard</button><b id="bank"></b></div>
+</div>
+<main hidden>
+<header>
+<div><h1>SHIPPD</h1><p>One laptop. One connection. Submit by six.</p></div>
+<nav aria-label="Game controls">
+<a href="./">Bitcamp</a>
+<label for="scenario">Scenario</label><select id="scenario"></select>
+<button id="sound" aria-label="Sound" aria-pressed="false"></button>
+<button id="restart">Restart</button>
+</nav>
+</header>
+<section id="console" aria-label="Schedule">
+<div class="spread"><div id="clock"></div><strong id="left"></strong></div>
+<div class="spread meta"><span id="costs"></span><span id="best"></span></div>
+<div id="timeline">
+<div class="labels"><b id="you">YOU</b><b id="wifi">WI-FI</b></div>
+<div id="tracks">
+<div id="ruler"><span>4:42</span><span style="left:23.0769%">5:00</span><span style="left:61.5385%">5:30</span><span>6:00</span></div>
+<div class="lane hands"></div><div class="lane wifi"></div>
+<div id="previous" hidden></div><div id="head"></div>
+</div>
+</div>
+<div id="status" role="status"></div>
+</section>
+<div id="play">
+<div id="board">
+<section><div class="spread"><h2>Must ship</h2><b id="count"></b></div><div id="must"></div></section>
+<section><div class="spread"><h2>Extras</h2><b id="points"></b></div><div id="extras"></div></section>
+</div>
+<footer><button data-code="Wait"></button><span id="remaining"></span><button class="primary" data-code="B"></button></footer>
+</div>
+<section id="result" hidden>
+<div id="awards"></div><div id="dayScore"></div>
+<h2></h2><p id="detail"></p><p id="tip"></p>
+<div class="actions"><button class="primary" id="retry">Retry</button><button id="next">Next scenario</button><button id="copy">Copy result</button></div>
+<input readonly hidden aria-label="Copy result manually">
+</section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
