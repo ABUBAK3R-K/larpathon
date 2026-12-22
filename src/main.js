@@ -1,6 +1,7 @@
 import {scenarios,newGame,step,preview,score,bonus,active,cost,lock,event,missing,tasks,daily} from './game.js'
 import {personal,save,copy} from './storage.js'
 import {earliest} from './game.js'
+import {opponent,raceResult} from './race.js'
 import {camp,begin,updateDay} from './day.js'
 
 const $=q=>document.querySelector(q)
@@ -144,6 +145,7 @@ function outcome(){
     sum+history.filter(h=>h.lane==='hands'&&h.code!=='Wait').reduce((v,h)=>
       v+Math.max(0,Math.min(78,h.end,e.end)-Math.max(h.start,e.start)),0),0)
   if(camp)share=updateDay(state,score(state),share)
+  raceResult(state)
   return parallel+' min of hands-on work overlapped with Wi-Fi transfers.'
 }
 function render(){
@@ -190,6 +192,7 @@ function render(){
       else message+=' Earliest finish '+time(finish)+'.'
     }
   }else message=outcome()
+  if(!camp&&playing&&opponent?.scenarioId===id&&!elapsed)message='Friend challenge · Beat '+score(opponent)+' pts. Finish to see both timelines.'
   $('#status').textContent=message
 }
 function restart(){
@@ -244,5 +247,6 @@ if(camp)begin(id=>{
 })
 else {
   $('main').hidden=false
-  render()
+  if(opponent){selector.value=opponent.scenarioId;restart()}
+  else render()
 }
