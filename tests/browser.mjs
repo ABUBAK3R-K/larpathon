@@ -46,6 +46,13 @@ try{
   await page.selectOption('select','daily')
   await button('C').dblclick()
   assert.equal(await page.locator('.block').count(),1)
+  await page.goto(server.resolvedUrls.local[0]+'?quick&race=1~CSDRUTWH-B')
+  assert.match(await page.innerText('#status'),/Beat 126/)
+  assert.equal(await page.locator('.raceLine').count(),0)
+  await route('CSDRUTWH-B')
+  await page.getByText('Play both timelines').click()
+  assert.equal(await page.locator('.raceLine').count(),4)
+  await shot('race')
   assert.deepEqual(errors,[])
   console.log(width,'passed')
  }

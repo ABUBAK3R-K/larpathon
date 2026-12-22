@@ -26,7 +26,7 @@ export function board(root,log){
        const list=document.createElement('ol')
        for(const row of data[key]){
          const li=document.createElement('li')
-         li.textContent=(row.you?'You':row.name)+' · '+row.points+' pts'+(key==='weekly'?' in '+row.days+' days':'')
+         li.textContent=(row.you?'You':row.name)+' · '+row.points+' pts'+(key==='weekly'?' in '+row.days+(row.days===1?' day':' days'):'')
          list.append(li)
        }
        if(!data[key].length)list.textContent='No scores yet.'

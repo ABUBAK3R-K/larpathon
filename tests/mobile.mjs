@@ -1,7 +1,10 @@
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
+import {leagueServer} from '../server/app.js'
 import assert from 'node:assert/strict'
 const server=await preview({preview:{host:'127.0.0.1',port:0}})
+const league=leagueServer(':memory:')
+await new Promise(resolve=>league.listen(0,'127.0.0.1',resolve))
 let browser
 try{
  browser=await chromium.launch({channel:'chrome',args:['--disable-gpu']})
@@ -16,7 +19,8 @@ try{
     await page.screenshot({path:'.cache/'+name+width+'.png'})
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && window.scrollY===0))
   }
-  await page.goto(server.resolvedUrls.local[0]+'?daily')
+  const origin=width===390?'http://127.0.0.1:'+league.address().port+'/':server.resolvedUrls.local[0]
+  await page.goto(origin+'?daily')
   await shot('today')
   await act('skip')
   await act('next')
@@ -45,6 +49,15 @@ try{
   for(const c of ['CFDRAUTWHB','CSDRUTWH-B','CDRWAUTHB'][scenario])
     await tap('[data-code="'+(c==='-'?'Wait':c)+'"]')
   assert.match(await page.innerText('.dailyResult'),/^Daily.*\/100/)
+  await tap('#dayScore details:first-of-type summary')
+  assert.match(await page.locator('#dayScore a').getAttribute('href'),/^data:image\/png/)
+  if(width===390){
+    await tap('.league summary')
+    await tap('.league button')
+    await page.getByText('Score posted.').waitFor()
+    assert.match(await page.innerText('.league'),/You/)
+    await shot('ranked')
+  }
   await tap('#retry')
   for(const c of 'CFSRWHA')await tap('[data-code="'+c+'"]')
   assert.match(await page.innerText('.dailyResult'),/^Practice.*First result/)
@@ -52,4 +65,4 @@ try{
   console.log(width,'passed')
   await page.close()
  }
-}finally{await browser?.close();server.httpServer.close()}
+}finally{await browser?.close();server.httpServer.close();league.close()}
