@@ -48,7 +48,7 @@ try{
   assert.equal(await page.locator('.review .choices button').count(),4)
   assert.equal(await page.locator('.review .choices button:disabled').count(),1)
   await shot('review')
-  assert.match(await page.innerText('#talk'),/Last bus cancelled/)
+  assert.match(await page.innerText('#talk'),/last bus just got cancelled/)
   await page.getByText('Replan from current stop').click()
   assert.match(await page.innerText('#talk'),/12 pts/)
   await hit('next')

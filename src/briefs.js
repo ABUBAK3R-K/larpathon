@@ -1,3 +1,4 @@
+import {questions} from './questions.js'
 // Each build has an incident, a best fix, a player objective and three competing fixes.
 export const briefs = `Last Train|Get stranded commuters home after the last train leaves.|Route finder:Last bus cancelled:Replan from current stop:get a rider home from the stop they’re standing at:Check the next departure:Offer a refund:Route from the original stop|Fare comparison:Transfer costs extra:Compare whole trips:show the real cost before boarding:Cap the displayed fare:Compare peak fares:Show each operator’s rate|Live bus map:GPS stops updating:Show last fix time:stop a rider trusting a stale bus position:Predict from the timetable:Switch to a route diagram:Wait for a new signal|Offline tickets:Signal dies at gate:Preload the pass:let the gate scan a valid ticket in airplane mode:Save the receipt:Text a link:Lower the refresh rate
 Food Loop|Rescue surplus cafeteria meals before pickup closes.|Expiry timer:Phone clock changes:Use the pickup deadline:keep the original pickup window fair:Use the local clock:Pause when offline:Count only active minutes|Pickup queue:Two people claim one box:Reserve once:prevent a double booking before anyone travels:Queue both for pickup:Ask the vendor to choose:Split the box|Fridge sensors:Sensor goes silent:Flag missing readings:avoid treating a guess as a real temperature:Estimate from nearby fridges:Use the last hour’s average:Request a new sample|Delivery routes:Soup spills on long trips:Shorten soup routes:reduce time on the road for hot meals:Upgrade the packaging:Batch nearby orders:Dispatch larger vans
@@ -70,6 +71,6 @@ export function challenge(brief,built,firstPassed,helped,prototype,answerIndex,a
    else notes.push('Your prototype still reduces pitch risk.')
  }
  if(ally)notes.push('A teammate is testing with you. +2 on success.')
- return {feature,incident,good,objective,answers,notes,
+ return {feature,incident,question:questions[brief.title][i],good,objective,answers,notes,
    points:10+(ally?2:0)+(second?(firstPassed?2:3)+(helped?2:prototype===i?4:0):0)}
 }

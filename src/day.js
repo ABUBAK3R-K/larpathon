@@ -180,9 +180,9 @@ function panel(){
    const aid=assist(round)
    const skip=aid==='food'?q.answers.indexOf(current.cases[built.at(-1)][6]):-1
    const protection=aid==='drink'?' · '+Math.ceil(q.points/2)+' pts protected':aid==='food'?' · Snack clue active':''
-   const prompt=(favorTeam>=0?crowd[favorTeam]+' told me you helped them. ':round?'Last test before the pitch. ':'I’m trying your demo. ')+'Can you <b>'+q.objective+'</b>? Pick one change.'
+   const prompt=(favorTeam>=0?crowd[favorTeam]+' told me you helped them. ':'')+q.question
    const details=q.notes.length?'<details><summary>Review bonus · '+q.points+' pts'+protection+'</summary>'+q.notes.join(' ')+'</details>':'<br><b>+'+q.points+' pts'+protection+'</b>'
-   talk(q.feature+' · '+q.incident,prompt,q.answers.map((answer,i)=>
+   talk(q.feature,prompt,q.answers.map((answer,i)=>
      '<button data-do="answer'+i+'" '+(i===skip?'disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+answer+'</span></button>').join(''))
    $('#talk p').insertAdjacentHTML('afterend',details)
    return
@@ -275,8 +275,8 @@ function action(id){
    if(correct)reviews++
    const earned=correct?q.points:assist(round)==='drink'?Math.ceil(q.points/2):0
    mentors+=earned
-   feedback=(correct?'Great call! +'+earned+' pts.':earned?'Your drink saved '+earned+' pts.':'No points this time.')+
-     '<br><br>'+(correct?'':'You chose “'+q.answers[i]+'”.<br>')+'I’d pick <b>“'+q.good+'”</b> because we need to '+q.objective+'.'
+   feedback=(correct?'That works. +'+earned+' pts.':earned?'Your drink saved '+earned+' pts.':'No points this time.')+
+     '<br><br>'+(correct?'You picked <b>“'+q.good+'”</b>. That lets us ': 'You picked “'+q.answers[i]+'”. I’d go with <b>“'+q.good+'”</b> here. We need to ')+q.objective+'.'
  }else if(id==='help'){community=5;phase++}
  else if(id==='inspect')inspect=true
  else if(id==='cancel')inspect=false

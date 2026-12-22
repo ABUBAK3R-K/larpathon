@@ -15,6 +15,8 @@ test('every project and build choice has a playable mentor round',()=>{
        assert.equal(q.answers[index],c[2])
        assert.equal(new Set(q.answers).size,4,c[0])
        assert.equal(q.feature,c[0])
+       assert.match(q.question,/\?$/)
+       assert(q.question.length>=50&&q.question.length<200,q.question)
        assert.equal(q.points,10)
        for(let j=0;j<4;j++)if(i!==j){
          const later=challenge(b,[i,j],true,false,j,index,true)
