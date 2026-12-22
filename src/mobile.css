@@ -89,3 +89,15 @@
  .atDesk.shipping main{scroll-padding-block:4px}
  .atDesk #keys{height:12dvh}
 }
+@media(max-height:600px) and (min-width:530px) and (max-width:900px){
+ body.atDesk{--deskW:76vw}
+ .atDesk .treat{width:10vw;bottom:8vh}
+ .atDesk .treat svg{max-height:22vh}
+ .atDesk #keys{width:70vw;left:15vw}
+ #camp .world{max-width:min(100%,calc(157dvh - 278px))}
+}
+@media(max-width:529px){
+ .atDesk .treat{bottom:2vh}
+ .atDesk .treat svg{max-height:11dvh}
+ .atDesk #breakNote:not(:empty){bottom:1vh;max-width:60%;font-size:11px;pointer-events:none}
+}
