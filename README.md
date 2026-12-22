@@ -14,7 +14,7 @@ See [mobile and daily design research](MOBILE_DAILY.md) for sources, product dec
 
 An original pixel-art hackathon game. Start at 9 AM in the main hall. Pick a character, tap teams for advice and use your laptop to make decisions. Replay the walkthrough with How to play. Quick sprint opens the standalone scheduling puzzle and daily challenge.
 
-Each day pairs one of 51 project briefs with a lunch event and a network. Choose another brief at check-in to explore the library. Use WASD or arrow keys to move in the aisles, E to talk to the nearest desk and Escape to return. On touchscreens, tap the floor, a desk or My laptop.
+Each day pairs one of 51 project briefs with a lunch event and a network. Choose another brief at check-in to explore the library. Hold WASD or arrows to walk, combine directions to move diagonally, press E to talk to the nearest desk and Escape to return. Tap any open spot to walk there around furniture, or tap a desk to interact directly.
 
 Recruit one neighboring team for two extra points per successful future review. Build twice and solve the mentor challenge for each chosen feature. Each correct answer earns ten points. Round two adds two points for a strong first review or three for recovering from a mistake.
 

@@ -162,7 +162,8 @@ function desk(x,y,n,a,t,empty){
   if(player){box(-40,5,13,9,white);r(-38,7,8,1,ink);r(-38,10,6,1,ink)}
   g.restore()
 }
-export const spots=[[200,207],[52,134],[348,134],[63,216],[337,216],[150,134],[250,134]]
+import {desks as spots} from './floor.js'
+export {spots}
 let backdrop,night
 function walker(x,y,a,step){
   r(x-11,y-1,23,3,'#30243f66')
@@ -183,6 +184,8 @@ export function draw(canvas,a,time,focus,t,mentor,walk,sponsor){
   g=canvas.getContext('2d')
   g.drawImage(backdrop,0,0)
   word(time,200,53,21,'#fff6d8')
+  const behind=walk&&walk.y<130
+  if(behind)walker(walk.x,walk.y,a,walk.step)
   for(const i of [1,5,6,2,3,4,0])desk(...spots[i],i,a,t,walk)
   if(sponsor){
     const cx=Math.round(355-290*sponsor.progress)
@@ -193,7 +196,7 @@ export function draw(canvas,a,time,focus,t,mentor,walk,sponsor){
     box(cx-9,132,78,13,'#ffdc68')
     word(sponsor.name,cx+30,142,10,ink)
   }
-  if(walk)walker(walk.x,walk.y,a,walk.step)
+  if(walk&&!behind)walker(walk.x,walk.y,a,walk.step)
   if(mentor){
     const {progress,who,name,side}=mentor
     const x=Math.round(side===1?-15+153*progress:415-153*progress)

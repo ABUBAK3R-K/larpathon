@@ -375,7 +375,8 @@ export function begin(launch){
  spots.forEach(([x,y],i)=>{
    const el=document.createElement('button')
    el.style.left=x/4+'%'
-   el.style.top=y/255*100+'%'
+   el.style.top=(y+9)/255*100+'%'
+   el.style.height='13%'
    el.setAttribute('aria-label',i?'Talk to '+crowd[i-1]:'Your laptop')
    el.onclick=()=>visit(i)
    $('#map').append(el)

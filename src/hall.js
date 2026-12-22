@@ -2,62 +2,90 @@ import {spots,portrait,shirts} from './room.js'
 import {briefs} from './briefs.js'
 const $=q=>document.querySelector(q)
 export const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
+import {path,slide} from './floor.js'
 export function movement(enabled,visit,paint){
- let pos=null,frame,route=[]
- function move(x,y){
+ const held=new Set()
+ const directions={w:[0,-1],a:[-1,0],s:[0,1],d:[1,0],arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]}
+ let pos=null,frame=0,route=[],last=0,walked=0
+ function stop(){
    cancelAnimationFrame(frame)
-   pos??={x:200,y:179,step:0}
-   x=clamp(Math.round(x),20,380)
-   y=clamp(Math.round(y),173,248)
-   if(y>190)x=x<200?128:272
-   route=[[pos.x,180],[x,180],[x,y]]
-   if(pos.x===x)route=[[x,y]]
-   function advance(){
-     const [tx,ty]=route[0]
-     const speed=reduced?500:4
-     pos.x+=clamp(tx-pos.x,-speed,speed)
-     pos.y+=clamp(ty-pos.y,-speed,speed)
-     pos.step=Math.floor((pos.x+pos.y)/7)%2
-     if(tx===pos.x&&ty===pos.y)route.shift()
-     if(route.length)frame=requestAnimationFrame(advance)
-     else pos.step=0
-     paint()
-   }
-   frame=requestAnimationFrame(advance)
+   frame=0;last=0;route=[];held.clear()
+   if(pos)pos.step=0
  }
- function sit(){cancelAnimationFrame(frame);pos=null}
+ function schedule(){
+   pos??={x:200,y:179,step:0}
+   if(!frame)frame=requestAnimationFrame(advance)
+ }
+ function advance(time){
+   frame=0
+   if(!enabled()){stop();return}
+   const amount=Math.min(5,(last?time-last:16)*.142)
+   last=time
+   const oldX=pos.x,oldY=pos.y
+   if(held.size){
+     let x=0,y=0
+     for(const k of held){x+=directions[k][0];y+=directions[k][1]}
+     const size=Math.hypot(x,y)||1
+     for(let left=amount;left>0;left-=1){
+       const delta=Math.min(1,left)/size
+       ;[pos.x,pos.y]=slide(pos.x,pos.y,delta*x,delta*y)
+     }
+   }else if(route.length){
+     const [x,y]=route[0],d=Math.hypot(x-pos.x,y-pos.y)
+     if(reduced||d<=amount){pos.x=x;pos.y=y;route.shift()}
+     else{pos.x+=(x-pos.x)*amount/d;pos.y+=(y-pos.y)*amount/d}
+   }
+   walked+=Math.hypot(pos.x-oldX,pos.y-oldY)
+   pos.step=reduced?0:Math.floor(walked/6)%2
+   if(held.size||route.length)schedule()
+   else stop()
+   paint()
+ }
+ function move(x,y){
+   stop()
+   schedule()
+   route=path([Math.round(pos.x),Math.round(pos.y)],[x,y])
+   if(reduced&&route.length)route=[route.at(-1)]
+   return route.at(-1)
+ }
+ function sit(){stop();pos=null}
  function go(i){
+   if(!i)return sit()
    const [x,y]=spots[i]
-   if(i)move(y>200?(x<200?128:272):x,y>200?224:181)
-   else sit()
+   move(x,y>200?y-22:y+44)
  }
  $('#room').onclick=e=>{
    if(!enabled())return
    const {left,top,width,height}=e.target.getBoundingClientRect()
-   move((e.clientX-left)*400/width,(e.clientY-top)*255/height)
-   const [tx,ty]=route.at(-1)
+   const end=move((e.clientX-left)*400/width,(e.clientY-top)*255/height)
+   if(!end)return
    const mark=document.createElement('i')
    mark.className='destination'
-   mark.style.left=tx/4+'%'
-   mark.style.top=ty/2.55+'%'
+   mark.style.left=end[0]/4+'%'
+   mark.style.top=end[1]/2.55+'%'
    $('#map').append(mark)
    setTimeout(()=>mark.remove(),550)
  }
  document.addEventListener('keydown',e=>{
-   if(!enabled()||e.altKey||e.ctrlKey||e.metaKey||$('dialog[open]')||e.target.matches('input,select'))return
-   const dir={w:[0,-1],a:[-1,0],s:[0,1],d:[1,0],arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]}[e.key.toLowerCase()]
-   if(e.key==='Escape'){visit(0);return}
-   const {x,y}=pos||{x:200,y:180}
-   if(e.key.toLowerCase()==='e'){
+   if(!enabled()||e.altKey||e.ctrlKey||e.metaKey||$('dialog[open]')||e.target.matches('input,select,textarea'))return
+   const k=e.key.toLowerCase()
+   if(k==='escape'){visit(0);return}
+   if(k==='e'&&!e.repeat){
+     const {x,y}=pos||{x:200,y:180}
      const distance=([a,b])=>Math.hypot(a-x,b-y)
      visit(spots.indexOf([...spots].sort((a,b)=>distance(a)-distance(b))[0]))
    }
-   if(!dir)return
+   if(!Object.hasOwn(directions,k))return
    e.preventDefault()
-   if(y>190&&dir[0])move(x,180)
-   else move(x+dir[0]*18,y+dir[1]*18)
+   if(!e.repeat){route=[];held.add(k);schedule();if(!last)advanceTap(k)}
  })
+ function advanceTap(k){
+   const [x,y]=directions[k]
+   ;[pos.x,pos.y]=slide(pos.x,pos.y,x*2,y*2)
+   paint()
+ }
+ document.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()))
+ window.addEventListener('blur',stop)
  return {get pos(){return pos},go,sit}
 }
 export function mobileHud(){
