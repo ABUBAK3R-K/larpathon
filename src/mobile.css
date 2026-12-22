@@ -1,4 +1,7 @@
 .dailyResult{padding:10px;background:#d4f7dd;border:2px solid var(--ink);margin-bottom:10px;font-weight:bold}
+.case summary{font:bold 16px var(--mono);cursor:pointer;padding:12px 0}
+.case p{border-left:4px solid #8c6dea;padding-left:10px}
+#camp .swatch{flex-wrap:wrap}
 #dayScore summary,#panel .league summary{cursor:pointer;padding:12px 0;font:bold 15px var(--mono)}
 #dayScore a{display:inline-block;padding:12px;color:#4c36ac;font-weight:bold}
 #dayScore button{margin:8px 0}

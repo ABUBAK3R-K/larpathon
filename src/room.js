@@ -1,5 +1,5 @@
 const ink='#241d40',white='#fff4d5'
-export const shirts=['#fb765d','#51d9b0','#ffba47','#9984ff','#5bb5fa','#fd8abe']
+export const shirts=['#fb765d','#51d9b0','#ffba47','#9984ff','#5bb5fa','#fd8abe','#aefaff','#45387e']
 const skins=['#ffcca0','#d58b5c','#9c5742','#ffdfb9']
 const hairs=['#39283f','#773e51','#302444','#d56a41','#513c80']
 let g
@@ -146,7 +146,13 @@ function desk(x,y,n,a,t,empty){
       for(const j of [-1,1])box(j*10-3,3+(t+i+j)%2,6,5,skins[b.skin])
     }
     box(-10,0,20,12,player?'#433879':'#625d86')
-    r(-9,1,18,1,'#afaacb');dot(0,6,player?'#ffdb61':shirts[b.shirt])
+    r(-9,1,18,1,'#afaacb')
+    if(player&&a.sticker===1){
+      r(-3,4,3,2,'#ff81aa');r(1,4,3,2,'#ff81aa')
+      for(let j=0;j<3;j++)r(j-2,6+j,5-2*j,'#ff81aa')
+    }else if(player&&a.sticker===2){
+      r(0,3,2,3,'#ffdf55');r(-2,6,5,1,'#ffdf55');r(-1,7,2,3,'#ffdf55')
+    }else dot(0,6,player?'#ffdb61':shirts[b.shirt])
     box(-12,11,24,3,'#aba4bd')
     g.restore()
   }

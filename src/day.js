@@ -10,6 +10,7 @@ import './mobile.css'
 import {setUpSnacks,refreshSnacks,assist} from './snacks.js'
 import {dailySetup,grade,dailyRecord} from './daily.js'
 import {board} from './board.js'
+import {trophyCase,unlock} from './rewards.js'
 import {incidentAt} from './incidents.js'
 const surprise=Math.floor(Math.random()*4)
 let emergency=null
@@ -68,10 +69,10 @@ const visitors=[
  {name:'Jules',side:-1,who:{skin:3,hair:2,shirt:4,gear:2}}
 ]
 const review=()=>challenge(current,built,firstPassed,community,prototype,keys[built.length-1],ally>=0)
-let avatar={skin:0,hair:0,shirt:0,gear:2}
+let avatar={skin:0,hair:0,shirt:0,gear:2,sticker:0}
 try{
  const data=JSON.parse(read('avatar'))
- for(const [k,n] of Object.entries({skin:4,hair:5,shirt:6,gear:4}))
+ for(const [k,n] of Object.entries({skin:4,hair:5,shirt:8,gear:4,sticker:3}))
  if(Number.isInteger(data[k])&&data[k]>=0&&data[k]<n)avatar[k]=data[k]
 }catch{}
 const host={skin:1,hair:1,shirt:4,gear:0}
@@ -96,9 +97,10 @@ function paint(){
 function editor(){
  hero(cast[avatar.skin],'PLAYER 01',avatar)
  const traits={hair:['Crop','Buns','Curls','Fringe','Long'],gear:['None','Glasses','Headset','Cap']}
+ if(read('badge0'))traits.sticker=read('badge2')?['Star','Heart','Bolt']:['Star','Heart']
  talk(phase?'Change outfit':'Choose your player','',`<div class="cast">${cast.map((name,i)=>btn('skin'+i,'<canvas width="32" height="34"></canvas>'+name,avatar.skin===i?'chosen':'')).join('')}</div>`+
  Object.entries(traits).map(([k,values])=>`<div class="trait">${k} ${btn(k,values[avatar[k]]+'  ›')}</div>`).join('')+
- `<div class="trait">Hoodie <div class="swatch">${shirts.map((c,i)=>`<button aria-label="Hoodie ${['coral','mint','gold','violet','blue','pink'][i]}" class="${avatar.shirt===i?'chosen':''}" data-do="shirt${i}" style="--sw:${c}"></button>`).join('')}</div></div>`+
+ `<div class="trait">Hoodie <div class="swatch">${shirts.map((c,i)=>i>=6&&!read('badge'+(i===6?1:3))?'':`<button aria-label="Hoodie ${['coral','mint','gold','violet','blue','pink','ice','midnight'][i]}" class="${avatar.shirt===i?'chosen':''}" data-do="shirt${i}" style="--sw:${c}"></button>`).join('')}</div></div>`+
  (phase?btn('back','Done','go'):next('Check in →')))
  document.querySelectorAll('.cast canvas').forEach((el,i)=>portrait(el,{...avatar,skin:i,hair:i,shirt:i,gear:[2,0,1,3][i]}))
 }
@@ -135,6 +137,7 @@ function panel(){
  if(mode==='scores'){
    $('#panel').innerHTML='<div id="talk">'+leaderboard()+btn('back','Back to laptop','go')+'</div>'
    board($('#talk'))
+   $('#talk').prepend(Object.assign(document.createElement('div'),{innerHTML:trophyCase(read)}))
    return
  }
  hero('Mina','EVENT HOST')
@@ -256,6 +259,7 @@ function action(id){
  }
  else if(id.startsWith('skin'))avatar={skin:i,hair:i,shirt:i,gear:[2,0,1,3][i]}
  else if(id.startsWith('shirt'))avatar.shirt=i
+ else if(id==='sticker')avatar.sticker=((avatar.sticker||0)+1)%(read('badge2')?3:2)
  else if(id==='gear'||id==='hair')avatar[id]=(avatar[id]+1)%(id==='gear'?4:5)
  else if(id==='next'){
    if(!phase&&!today)keep('run',run)
@@ -400,6 +404,10 @@ export function updateDay(state,points,share){
  if(points)ceremony(cast[avatar.skin],title,final,avatar,!today)
  $('#dayScore').innerHTML=`<b>Bitcamp · ${title} · ${final} pts</b><p>Build ${buildPoints()} · Mentors ${mentors} · Community ${community} · Pitch ${pitch} · Shipping ${points??0}</p><p>${points===null?'Retry to bank your day points.':'Personal best · '+best+' pts'}</p>`
  if(emergency!==null)$('#dayScore').append('Emergency · '+emergency+' pts')
+ if(points){
+   const items=unlock(read,keep,reviews,state.elapsed,final)
+   if(items.length)$('#dayScore').insertAdjacentHTML('beforeend','<p><b>New in Outfit · '+items.join(', ')+'</b></p>')
+ }
  if(today){
    const dailyScore=grade(points,state.scenarioId,reviews,buildPoints(),pitch)
    const result=points?dailyScore+'/100':'Miss'
