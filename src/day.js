@@ -10,6 +10,10 @@ import './mobile.css'
 import {setUpSnacks,refreshSnacks,assist} from './snacks.js'
 import {dailySetup,grade,dailyRecord} from './daily.js'
 import {board} from './board.js'
+import {incidentAt} from './incidents.js'
+const surprise=Math.floor(Math.random()*4)
+let emergency=null
+const situation=()=>incidentAt(surprise,{partner:ally>=0||scout>=0,favor:favorTeam>=0,reviews:reviews===2,crew:community>0})
 import {postcard,streak} from './postcard.js'
 const answers=[]
 let claim=-1
@@ -74,7 +78,7 @@ const host={skin:1,hair:1,shirt:4,gear:0}
 let mode=read('tour')?'day':'tour',page=0,phase=0,tick=0,team=0,start,clock,inspect=false
 let built=[],prototype=-1,feedback='',pitch=0,mentors=0,community=0,shipping=false
 const buildPoints=()=>built.reduce((n,i)=>n+[8,9,12,14][i],0)
-const total=()=>buildPoints()+mentors+community+pitch
+const total=()=>buildPoints()+mentors+community+pitch+(emergency??0)
 const btn=(id,text,cls='')=>`<button data-do="${id}" class="${cls}">${text}</button>`
 const next=(text='Continue →')=>btn('next',text,'go')
 const row=(id,title,text)=>btn(id,`${title}<small>${text}</small>`,'pick')
@@ -189,7 +193,14 @@ function panel(){
    hero('Ira','PITCH JUDGE',{skin:3,hair:4,shirt:5,gear:1})
    return talk('What’s in your demo?',built.map(i=>features[i]).join(' and ')+' work. Show just those or LARP one missing feature.',row('safe','Play it safe','Guaranteed +6 points')+features.map((f,i)=>built.includes(i)?'':row('risk'+i,'LARP · '+f,`+${reward(i)} pts or −18 if caught · ${odds(i)}% risk`)).join(''))
  }
- if(phase===8)return talk('The final sprint',`${title} · ${total()} pts pending.<br><br>Finish the core first. You have 78 minutes on ${scenarios[network].name}. You can retry this sprint without losing your pitch.`,next('Open laptop →'))
+ if(phase===8){
+   if(!today&&emergency===null){
+     const issue=situation()
+     return talk(issue.title,issue.body+' '+issue.clue,row('resolve',issue.action,'+8 if ready, otherwise −4')+next('Keep your plan · Open laptop →'))
+   }
+   return talk('The final sprint',(emergency===null?'':emergency>0?'You pulled it off! +8 points.<br>':'That cost you 4 points.<br>')+
+     title+' · '+total()+' pts pending.<br>Finish the core first. You have 78 minutes on '+scenarios[network].name+'.',next('Open laptop →'))
+ }
 }
 function odds(i){return [20,30,40,50][i]/(prototype===i?2:1)-(scout>=0?5:0)}
 function reward(i){return [13,18,24,32][i]}
@@ -210,6 +221,7 @@ function action(id){
  else if(id==='back')return visit(0)
  else if(id==='leave'){mode='brief';motion.go(5)}
  else if(id==='catalog')mode='catalog'
+ else if(id==='resolve')emergency=situation().points
  else if(id==='choose'){
    const choice=Number($('#library').value)
    run=run-run%count+choice
@@ -387,6 +399,7 @@ export function updateDay(state,points,share){
  keep('best',best)
  if(points)ceremony(cast[avatar.skin],title,final,avatar,!today)
  $('#dayScore').innerHTML=`<b>Bitcamp · ${title} · ${final} pts</b><p>Build ${buildPoints()} · Mentors ${mentors} · Community ${community} · Pitch ${pitch} · Shipping ${points??0}</p><p>${points===null?'Retry to bank your day points.':'Personal best · '+best+' pts'}</p>`
+ if(emergency!==null)$('#dayScore').append('Emergency · '+emergency+' pts')
  if(today){
    const dailyScore=grade(points,state.scenarioId,reviews,buildPoints(),pitch)
    const result=points?dailyScore+'/100':'Miss'
