@@ -36,7 +36,7 @@ Choose a connection or the daily puzzle, which rotates at midnight in India. Res
 
 ## Local development
 
-Use Node.js 22 and npm. Run `npm ci`, then `npm run dev`. No accounts, secrets or backend are required.
+Use Node.js 22.16 or later and npm. Run `npm ci`, then `npm run dev`. The core game works entirely in the browser.
 
 - `npm test` checks reference routes, invalid moves and exhaustive score limits.
 - `npm run build` creates the static game in `dist/`.
@@ -46,5 +46,15 @@ Use Node.js 22 and npm. Run `npm ci`, then `npm run dev`. No accounts, secrets o
 - `node tests/mobile.mjs` plays a full daily and a practice attempt using touch input in portrait and landscape.
 
 ## Deployment
+
+For shared standings, run `npm run build` followed by `npm start`. The included Node server hosts the game and the score API on 127.0.0.1 port 4175. Set HOST and PORT to suit your host and DB_PATH to a persistent SQLite file. Node 22 labels its SQLite module experimental. Use one server with a persistent volume. Keep the database outside dist.
+
+Open Scores for daily and Monday-to-Sunday standings. After the first daily result, open Online standings and choose whether to post. The service recomputes the daily score from the submitted decisions and sprint moves. It saves the date, an anonymous browser identifier and points. The first accepted post per browser cookie per IST date counts. Clearing cookies creates a new identity. This is a friendly league without account verification or strong anti-cheat. Results from a previous date cannot be posted.
+
+Each first-try daily win extends a shipping streak. Save a spoiler-free PNG under Result card. A friend challenge instead contains your sprint route in the URL so a second player can race it and watch a comparison after finishing. Localhost links work only on the host computer. Share links from a public deployment to play remotely.
+
+Free play adds a last-minute dilemma after the pitch. A past decision can turn a four-point loss into an eight-point gain. Visit another desk to help a rival. Check Scores for the trophy cabinet and Outfit for unlocked stickers and hoodies.
+
+### Static hosting
 
 Publish the contents of `dist/` on a static host. For a Git-connected host, set the build command to `npm run build` and the output directory to `dist`. Relative URLs support subdirectories. No rewrite rules are needed.
