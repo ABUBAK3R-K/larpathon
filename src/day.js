@@ -7,6 +7,7 @@ import {briefs,challenge} from './briefs.js'
 import {movement,setupDesk,deskView,reduced,ceremony,leaderboard} from './hall.js'
 import './hall.css'
 import {setUpSnacks,refreshSnacks,assist} from './snacks.js'
+import {dailySetup,grade,dailyRecord} from './daily.js'
 const incidents=[
  ['The projector is down','Help the AV crew fix it','Borrow a monitor to prototype'],
  ['Lunch arrives early','Run the pizza desk','Work through lunch to prototype'],
@@ -32,13 +33,16 @@ function keep(k,v){try{localStorage.setItem('bitcamp.'+k,v)}catch{}}
 const roll=n=>Math.floor(Math.random()*n)
 const last=Number(read('run')??-1)
 const count=briefs.length
+const today=new URLSearchParams(location.search).has('daily')?dailySetup(count):null
+let reviews=0,firstHere=null
 let run=roll(count*12)
 if(run%count===last%count)run=(run+1)%(count*12)
+if(today)run=today.run
 let current=briefs[run%count]
 let {title,goal,features}=current
 const incident=incidents[Math.floor(run/count)%4],network=Math.floor(run/(count*4))
-const brand=['MicroSocks','Goggle','Pear Inc.','Noodle AI','GitTub','Amazoom'][roll(6)]
-const keys=[roll(4),roll(4)]
+const brand=['MicroSocks','Goggle','Pear Inc.','Noodle AI','GitTub','Amazoom'][today?.brand??roll(6)]
+const keys=today?.keys??[roll(4),roll(4)]
 let motion,ally=-1,reply='',firstPassed=false,arrived=0
 const review=()=>challenge(current,built,firstPassed,community,prototype,keys[built.length-1],ally>=0)
 let avatar={skin:0,hair:0,shirt:0,gear:2}
@@ -112,7 +116,7 @@ function panel(){
  }
  if(mode==='brief'||phase===1&&mode==='day'){
    return talk(title,goal+'<br><br><b>Connection</b> · '+scenarios[network].name+'<br><b>Built</b> · '+(built.map(i=>features[i]).join(', ')||'Nothing yet')+(prototype>=0?'<br><b>Prototype</b> · '+features[prototype]:''),
-     mode==='brief'?btn('back','Back to laptop','go'):next('Start building →')+btn('catalog','Choose another brief'))
+     mode==='brief'?btn('back','Back to laptop','go'):next('Start building →')+(today?'<small>Daily / 100 · 60 sprint, 20 reviews, 10 for 22+ build points, 10 for a safe or successful pitch. First finish counts, even a miss.</small>':btn('catalog','Choose another brief')))
  }
  if(mode==='catalog'){
    return talk('Brief library','Choose one of '+count+' projects before your first build.',
@@ -185,7 +189,7 @@ function action(id){
  else if(id.startsWith('shirt'))avatar.shirt=i
  else if(id==='gear'||id==='hair')avatar[id]=(avatar[id]+1)%(id==='gear'?4:5)
  else if(id==='next'){
-   if(!phase)keep('run',run)
+   if(!phase&&!today)keep('run',run)
    phase++
    feedback=''
  }else if(id.startsWith('build')){built.push(i);phase++}
@@ -194,6 +198,7 @@ function action(id){
    const q=review()
    const correct=i===keys[round]
    if(!round)firstPassed=correct
+   if(correct)reviews++
    const earned=correct?q.points:assist(round)==='drink'?Math.ceil(q.points/2):0
    mentors+=earned
    feedback=(correct?'Great call! +'+earned+' pts.':earned?'Your drink saved '+earned+' pts.':'No points this time.')+
@@ -206,7 +211,7 @@ function action(id){
    pitch=6
    feedback='The judges liked your working demo. +6 points.'
  }else if(id.startsWith('risk')){
-   const caught=roll(100)<odds(i)
+   const caught=(today?.checks[i]??roll(100))<odds(i)
    pitch=caught?-18:reward(i)
    feedback=caught?'The judges asked for a live demo of “'+features[i]+'”. Your bluff cost 18 points.':'No live check on “'+features[i]+'”. The judges bought it! +'+pitch+' points.'
  }
@@ -259,6 +264,15 @@ export function begin(launch){
  start=launch
  setupDesk()
  setUpSnacks()
+ const dailyLink=document.createElement('a')
+ dailyLink.href=today?'./':'?daily'
+ dailyLink.textContent=today?'Free play':'Daily'
+ $('.tools').prepend(dailyLink)
+ if(today){
+   $('.location span').textContent='Daily · '+today.date.slice(5)
+   const previous=read('daily.'+today.date)
+   if(previous!==null) $('.location span').textContent='Practice · '+previous
+ }
  motion=movement(()=>!shipping&&!document.body.classList.contains('building')&&mode!=='tour',visit,paint)
  
  document.body.classList.add('bitcamp')
@@ -311,7 +325,22 @@ export function updateDay(state,points,share){
  const final=points===null?0:points+total()
  const best=Math.max(Number(read('best'))||0,final)
  keep('best',best)
- if(points)ceremony(cast[avatar.skin],title,final,avatar)
+ if(points)ceremony(cast[avatar.skin],title,final,avatar,!today)
  $('#dayScore').innerHTML=`<b>Bitcamp · ${title} · ${final} pts</b><p>Build ${buildPoints()} · Mentors ${mentors} · Community ${community} · Pitch ${pitch} · Shipping ${points??0}</p><p>${points===null?'Retry to bank your day points.':'Personal best · '+best+' pts'}</p>`
+ if(today){
+   const dailyScore=grade(points,state.scenarioId,reviews,buildPoints(),pitch)
+   const result=points?dailyScore+'/100':'Miss'
+   let record
+   try{record=dailyRecord(today.date,result,localStorage)}
+   catch{record={first:firstHere??result,practice:firstHere!==null}}
+   firstHere=record.first
+   const label=record.practice?'Practice':'Daily'
+   const summary=document.createElement('p')
+   summary.className='dailyResult'
+   summary.textContent=label+' · '+today.date+' · '+result+(record.practice?' · First result '+record.first:'')+
+     (points?' · Sprint '+grade(points,state.scenarioId,0,0,0)+'/60 · Reviews '+reviews*10+'/20 · Build '+(buildPoints()>=22?10:0)+'/10 · Pitch '+(pitch>=6?10:0)+'/10':'')
+   $('#dayScore').prepend(summary)
+   return ['SHIPPD',label,today.date,result,reviews+'/2 reviews',points?'Shipped':'Missed',location.origin+location.pathname+'?daily'].join(' · ')
+ }
  return 'Bitcamp · '+title+' · '+final+' total pts · '+share
 }

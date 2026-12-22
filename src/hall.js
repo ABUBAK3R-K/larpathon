@@ -89,9 +89,9 @@ export function leaderboard(){
  return '<h3>Hall of fame · This browser</h3>'+(rankings.length?'<ol>'+rankings.map(({name,title,points})=>'<li>'+name+' · '+title+' <b>'+points+'</b></li>').join('')+'</ol>':'<p>Submit a project to record your first score.</p>')
 }
 const dayId=Date.now()
-export function ceremony(name,title,points,avatar){
+export function ceremony(name,title,points,avatar,ranked=true){
  const old=rankings.find(x=>x.id===dayId)
- if(!old||points>old.points){
+ if(ranked&&(!old||points>old.points)){
    rankings=rankings.filter(x=>x.id!==dayId)
    rankings.push({name,title,points,id:dayId})
    rankings.sort((a,b)=>b.points-a.points)
@@ -102,6 +102,10 @@ export function ceremony(name,title,points,avatar){
  const rank=rankings.findIndex(x=>x.id===dayId)+1
  $('#awards').innerHTML=`<div class="prize"><canvas width="32" height="34"></canvas><div><strong>${points>=190?'Grand prize!':win?'Bitcamp champion!':'Project accepted'}</strong><p>${rank?'Day best · #'+rank+' on this browser':'Outside the top 10'} · ${win?points+' points':(160-points)+' more for a trophy'}</p></div></div><details><summary>View overall leaderboard</summary>${leaderboard()}</details>`
  portrait($('#awards canvas'),avatar)
+ if(!ranked){
+   $('#awards details').remove()
+   $('#awards p').textContent='Bitcamp · '+points+' pts'
+ }
  if(win)$('#awards .prize').classList.add('winner')
  if(win&&!reduced){
    const shower=document.createElement('div')

@@ -231,6 +231,7 @@ if(camp)begin(id=>{
   selector.value=id
   $('main').hidden=false
   $('#next').textContent='New hackathon'
+  if(new URLSearchParams(location.search).has('daily'))$('#next').textContent='Practice today'
   $('#next').onclick=()=>location.reload()
   restart()
 })
