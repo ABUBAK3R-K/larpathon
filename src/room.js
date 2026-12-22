@@ -189,8 +189,12 @@ export function draw(canvas,a,time,focus,t,mentor,walk,sponsor){
   }
   if(walk)walker(walk.x,walk.y,a,walk.step)
   if(mentor){
-    face(143,194,{skin:2,hair:1,shirt:1,gear:1},t)
-    box(138,201,10,6,white);word('M',143,207,7,ink)
+    const {progress,who,name,side}=mentor
+    const x=Math.round(side===1?-15+153*progress:415-153*progress)
+    const y=Math.round(181+31*Math.max(0,progress*4-3))
+    walker(x,y,who,progress===1?0:Math.floor(progress*20)%2)
+    box(x-16,y-52,32,12,'#92efd3')
+    word(name,x,y-43,9,ink)
   }
   for(let i=1;i<=6;i++){
     if((i+Math.floor(t/9))%4===0){

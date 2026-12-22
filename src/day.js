@@ -45,6 +45,11 @@ const incident=incidents[Math.floor(run/count)%4],network=Math.floor(run/(count*
 const brand=['MicroSocks','Goggle','Pear Inc.','Noodle AI','GitTub','Amazoom'][today?.brand??roll(6)]
 const keys=today?.keys??[roll(4),roll(4)]
 let motion,ally=-1,reply='',firstPassed=false,arrived=0
+let scout=-1,mentorPhase=0,entered=0
+const visitors=[
+ {name:'Noor',side:1,who:{skin:2,hair:1,shirt:1,gear:1}},
+ {name:'Jules',side:-1,who:{skin:3,hair:2,shirt:4,gear:2}}
+]
 const review=()=>challenge(current,built,firstPassed,community,prototype,keys[built.length-1],ally>=0)
 let avatar={skin:0,hair:0,shirt:0,gear:2}
 try{
@@ -68,7 +73,8 @@ const talk=(heading,body,options)=>$('#talk').innerHTML=`<h2>${heading}</h2><p>$
 function paint(){
  const focus=mode==='tour'&&page===1?-1:mode==='tour'&&page===2?1:mode==='team'?team+1:0
  const progress=reduced?1:Math.min(1,(performance.now()-arrived)/1750)
- draw($('#room'),avatar,clock||times[phase],focus,tick,phase===3||phase===6,motion?.pos,phase===4?{name:brand,progress}:null)
+ const mentor=phase===3||phase===6?{...visitors[phase===3?0:1],progress:reduced?1:Math.min(1,(performance.now()-entered)/950)}:null
+ draw($('#room'),avatar,clock||times[phase],focus,tick,mentor,motion?.pos,phase===4?{name:brand,progress}:null)
 }
 function editor(){
  hero(cast[avatar.skin],'PLAYER 01',avatar)
@@ -85,6 +91,16 @@ function panel(){
  const inside=mode==='day'&&(phase===2||phase===5)
  document.body.classList.toggle('building',inside)
  if(inside||shipping)motion.sit()
+ if((phase===3||phase===6)&&phase!==mentorPhase){
+   mentorPhase=phase
+   entered=performance.now()
+   const walk=()=>{
+     if(phase!==mentorPhase)return
+     paint()
+     if(performance.now()-entered<960)requestAnimationFrame(walk)
+   }
+   if(!reduced)requestAnimationFrame(walk)
+ }
  if(phase===4&&!arrived){
    arrived=performance.now()
    const animate=()=>{paint();if(phase===4&&performance.now()-arrived<1800)requestAnimationFrame(animate)}
@@ -113,7 +129,7 @@ function panel(){
    hero(crowd[team],'TEAM '+(team+1),{skin:(team*2+1)%4,hair:(team+1)%5,shirt:(team*5+4)%6,gear:(team*3+2)%4})
    const tips=['Want us to check the tricky cases?','We can time a test run for you.','We can check what happens offline.','Can we try your prototype?','We test with sound off.','We’ll try to break your demo.']
    return talk('Hey, '+cast[avatar.skin]+'!',reply||tips[team],btn('advice','Any tips for shipping?')+
-     (ally<0?row('recruit','Recruit testers','+2 per future correct answer · 1 team only'):btn('chat','Discuss '+title))+
+     (ally<0&&scout<0&&phase<7?row('recruit','Recruit testers','+2 per future correct answer')+row('scout','Rehearse the pitch','Cut inspection risk by 5 percentage points instead'):btn('chat','Discuss '+title))+
      btn('cycle','Next team →')+btn('back','Back to laptop','go'))
  }
  if(mode==='brief'||phase===1&&mode==='day'){
@@ -134,7 +150,8 @@ function panel(){
  }
  if(phase===3||phase===6){
    const round=phase===3?0:1
-   hero('Noor','REVIEW '+(round+1)+' / 2 · '+title,{skin:2,hair:1,shirt:1,gear:1})
+   const visitor=visitors[round]
+   hero(visitor.name,'REVIEW '+(round+1)+' / 2 · '+title,visitor.who)
    const q=review()
    const aid=assist(round)
    const skip=aid==='food'?q.answers.indexOf(current.cases[built.at(-1)][6]):-1
@@ -157,7 +174,7 @@ function panel(){
  }
  if(phase===8)return talk('The final sprint',`${title} · ${total()} pts pending.<br><br>Finish the core first. You have 78 minutes on ${scenarios[network].name}. You can retry this sprint without losing your pitch.`,next('Open laptop →'))
 }
-function odds(i){return [20,30,40,50][i]/(prototype===i?2:1)}
+function odds(i){return [20,30,40,50][i]/(prototype===i?2:1)-(scout>=0?5:0)}
 function reward(i){return [13,18,24,32][i]}
 
 function visit(i){
@@ -186,7 +203,20 @@ function action(id){
  else if(id==='cycle')return visit((team+1)%6+1)
  else if(id==='advice')reply=chatter[team]
  else if(id==='recruit'){ally=team;reply=crowd[team]+' joined as testers. Each correct review from now on gets +2 points.'}
- else if(id==='chat')reply=(built.length?'We tried '+features[built.at(-1)]+'. What if this happens? '+current.cases[built.at(-1)][1]+'.':'Show us a feature when it’s ready!')+' Your testers are '+crowd[ally]+'.'
+ else if(id==='scout'){scout=team;reply=crowd[team]+' will rehearse your pitch. Inspection risk drops by five percentage points. You picked rehearsal instead of testers.'}
+ else if(id==='chat'){
+   const feature=built[team%built.length]
+   const claim=features.findIndex((_,i)=>!built.includes(i))
+   const feedback=[
+     'We tried '+features[feature]+'. What if this happens? '+current.cases[feature]?.[1]+'.',
+     'If I had to show one feature, I’d demo '+features[feature]+' first. Show us the problem before the fix.',
+     'The judges could ask to see '+features[claim]+'. Your inspection risk is '+odds(claim)+'%.',
+     'Try to '+current.cases[feature]?.[3]+'. That’s what we would test.',
+     'Our favorite is '+features[feature]+'. Can a player understand it with the sound off?',
+     'We’re planning for '+scenarios[network].name+'. Save '+scenarios[network].U+' minutes for upload and four for the form.'
+   ]
+   reply=built.length?feedback[team]:'Come back after your first build. We’ll try it together.'
+ }
  else if(id.startsWith('skin'))avatar={skin:i,hair:i,shirt:i,gear:[2,0,1,3][i]}
  else if(id.startsWith('shirt'))avatar.shirt=i
  else if(id==='gear'||id==='hair')avatar[id]=(avatar[id]+1)%(id==='gear'?4:5)
