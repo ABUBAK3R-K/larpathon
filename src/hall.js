@@ -36,6 +36,13 @@ export function movement(enabled,visit,paint){
    if(!enabled())return
    const {left,top,width,height}=e.target.getBoundingClientRect()
    move((e.clientX-left)*400/width,(e.clientY-top)*255/height)
+   const [tx,ty]=route.at(-1)
+   const mark=document.createElement('i')
+   mark.className='destination'
+   mark.style.left=tx/4+'%'
+   mark.style.top=ty/2.55+'%'
+   $('#map').append(mark)
+   setTimeout(()=>mark.remove(),550)
  }
  document.addEventListener('keydown',e=>{
    if(!enabled()||e.altKey||e.ctrlKey||e.metaKey||$('dialog[open]')||e.target.matches('input,select'))return
@@ -52,6 +59,34 @@ export function movement(enabled,visit,paint){
    else move(x+dir[0]*18,y+dir[1]*18)
  })
  return {get pos(){return pos},go,sit}
+}
+export function mobileHud(){
+ const compact=matchMedia('(max-width:800px),(max-height:600px) and (max-width:1100px)')
+ const labels={tour:['Help','How to play'],teams:['Teams','Meet teams'],look:['Outfit','Outfit'],scores:['Scores','Leaderboard'],laptop:['Laptop','My laptop'],brief:['Brief','Project brief']}
+ const fit=()=>{
+   const small=compact.matches
+   for(const [id,names] of Object.entries(labels))$('#'+id).textContent=names[small?0:1]
+   $('.tools a[href="?quick"]').textContent=small?'Sprint':'Quick sprint ↗'
+   $(small?'.location':'#dock').append($('#bank'))
+ }
+ fit()
+ compact.addEventListener('change',fit)
+ if(!document.fullscreenEnabled||!document.documentElement.requestFullscreen)return
+ const expand=document.createElement('button')
+ expand.id='expand'
+ expand.textContent='⛶'
+ expand.setAttribute('aria-label','Enter fullscreen')
+ expand.onclick=async()=>{
+   try{
+     if(document.fullscreenElement)await document.exitFullscreen()
+     else await document.documentElement.requestFullscreen()
+   }catch{expand.hidden=true}
+ }
+ document.addEventListener('fullscreenchange',()=>{
+   expand.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen')
+   expand.textContent=document.fullscreenElement?'×':'⛶'
+ })
+ $('.tools').append(expand)
 }
 
 export function setupDesk(){

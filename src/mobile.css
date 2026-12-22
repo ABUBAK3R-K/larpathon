@@ -1,0 +1,91 @@
+.dailyResult{padding:10px;background:#d4f7dd;border:2px solid var(--ink);margin-bottom:10px;font-weight:bold}
+#camp #expand{font-size:22px;width:44px;padding:0}
+#camp .tools a[href="?daily"]{background:var(--yellow);color:var(--deep);border-color:var(--line)}
+#camp #map button{min-height:44px;min-width:44px}
+#map{touch-action:manipulation}
+#map .destination{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px #312a57;width:13px;height:8px;border-radius:50%}
+#camp .tools>*{white-space:nowrap}
+#camp .swatch button{min-height:44px}
+#camp .swatch{gap:4px}
+#camp .trait:has(.swatch){flex-wrap:wrap}
+#camp .swatch button{width:32px}
+#camp .location span{font-size:13px}
+#camp .speaker small{text-align:left}
+@media(max-width:800px),(max-height:600px) and (max-width:1100px){
+ body.bitcamp:not(.atDesk){overflow:hidden;height:100dvh}
+ body.bitcamp:not(.atDesk) #camp{
+   padding:max(4px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));
+   width:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px
+ }
+ #camp .mast{margin:0;gap:3px}
+ #camp .mast>a{font-size:22px}
+ #camp .tools{gap:4px}
+ #camp .tools>*{font-size:12px;min-height:44px;padding:4px 7px}
+ #camp .arena{min-height:0;grid-template-rows:auto minmax(0,1fr);gap:7px}
+ #camp .world{max-width:min(100%,58dvh);width:100%;margin:auto}
+ #camp .location{height:27px;padding:0 8px;font-size:12px}
+ #camp .location span{font-size:11px;letter-spacing:-.3px}
+ #camp #stages{height:30px}
+ #camp #stages span:before{margin-bottom:2px}
+ #camp #panel{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-top:52px}
+ #camp .speaker{padding:4px 11px;position:sticky;top:0;z-index:1}
+ #camp .speaker canvas{width:36px}
+ #camp .speaker b{font-size:16px}
+ #camp #talk{padding:10px 12px;flex:auto}
+ #camp #talk h2{font-size:19px}
+ #camp #talk p{font-size:15px;margin:7px 0;line-height:1.34}
+ #camp #talk .choices{gap:7px}
+ #camp #dock{margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #camp #dock button{font-size:12px;padding:2px;line-height:1.1;min-width:0}
+ #camp #dock #scores{grid-column:auto}
+ #camp .tools>*{min-width:44px}
+ #camp #panel.review .speaker{padding:4px 9px}
+ #camp #panel.review .speaker canvas{width:34px}
+ #camp #panel.review .choices{margin-top:0}
+ #camp #panel.review .choices button{font-size:14px}
+ #camp .review #talk h2{font-size:17px}
+ #camp #bank{position:absolute;top:0;right:0;transform:translateY(100%);display:none}
+ #camp .location #bank{display:inline;position:static;transform:none;margin:0;font-size:12px}
+ #camp #panel .choices button{min-height:44px}
+ #camp .swatch button{width:36px}
+ #camp .trait:has(.swatch){font-size:12px}
+ #camp .cast canvas{width:40px}
+ #camp .cast button{padding:2px}
+ #camp .dots{margin:0}
+ .atDesk.shipping #remaining button{min-height:34px;min-width:90px}
+ .atDesk.shipping #remaining{font-size:11px}
+ .atDesk.shipping main footer{padding-block:2px 5px;gap:3px}
+ .atDesk.shipping main header button{min-width:44px}
+ .atDesk.shipping main #tour{font-size:11px;padding:4px}
+ .atDesk.shipping main header nav{gap:4px}
+ .atDesk.shipping main header nav a{display:grid;align-items:center;min-height:44px}
+}
+@media(max-width:370px){
+ #camp .mast>a{font-size:17px}
+ body:not(.atDesk) #camp #talk p{font-size:14px}
+ #camp .tools>*{padding-inline:4px;font-size:11px}
+ #camp .swatch button{width:32px}
+ #camp #dock button{font-size:11px}
+ .atDesk.shipping main header nav a{font-size:11px}
+ .atDesk.shipping main #restart{font-size:11px}
+ .atDesk.shipping main #restart svg{display:none}
+ .atDesk.shipping #board button{grid-template-columns:16px 1fr auto auto;font-size:12px;gap:2px 4px}
+ .atDesk.shipping main #costs{font-size:11px}
+}
+@media(max-height:600px) and (min-width:530px) and (max-width:1100px){
+ body.bitcamp:not(.atDesk) #camp{max-width:980px}
+ #camp .arena{grid-template-columns:45% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #camp .world{max-width:min(100%,calc(157dvh - 248px))}
+ #camp .location{gap:5px}
+ #camp .location span{display:none}
+ #camp #stages{height:28px;padding:0 4px}
+ #camp #stages span{font-size:10px}
+ #camp #panel .speaker{position:static}
+ #camp #dock{display:flex}
+ #camp #dock button{flex:1}
+}
+@media(max-height:500px){
+ .atDesk.shipping main footer{position:static}
+ .atDesk.shipping main{scroll-padding-block:4px}
+ .atDesk #keys{height:12dvh}
+}

@@ -4,8 +4,9 @@ import {scenarios} from './game.js'
 export const camp=!new URLSearchParams(location.search).has('quick')
 const $=q=>document.querySelector(q)
 import {briefs,challenge} from './briefs.js'
-import {movement,setupDesk,deskView,reduced,ceremony,leaderboard} from './hall.js'
+import {movement,setupDesk,deskView,reduced,ceremony,leaderboard,mobileHud} from './hall.js'
 import './hall.css'
+import './mobile.css'
 import {setUpSnacks,refreshSnacks,assist} from './snacks.js'
 import {dailySetup,grade,dailyRecord} from './daily.js'
 const incidents=[
@@ -79,6 +80,7 @@ function editor(){
  document.querySelectorAll('.cast canvas').forEach((el,i)=>portrait(el,{...avatar,skin:i,hair:i,shirt:i,gear:[2,0,1,3][i]}))
 }
 function panel(){
+ $('#panel').scrollTop=0
  $('#panel').classList.toggle('review',mode==='day'&&(phase===3||phase===6))
  const inside=mode==='day'&&(phase===2||phase===5)
  document.body.classList.toggle('building',inside)
@@ -268,6 +270,7 @@ export function begin(launch){
  dailyLink.href=today?'./':'?daily'
  dailyLink.textContent=today?'Free play':'Daily'
  $('.tools').prepend(dailyLink)
+ mobileHud()
  if(today){
    $('.location span').textContent='Daily · '+today.date.slice(5)
    const previous=read('daily.'+today.date)
